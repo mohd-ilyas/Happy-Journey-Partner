@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Happy Journey Partner",
+    "slug": "happy-travel-services",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
