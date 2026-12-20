@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   modalOverlayTap: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   modalSheet: {
     width: '100%',

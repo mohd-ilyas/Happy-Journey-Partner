@@ -7,10 +7,10 @@ import {
   TextInput,
   Modal,
   StyleSheet,
-  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export interface PricingFields {
   enabled: boolean;
@@ -331,13 +331,14 @@ export default function VehicleServicesPricingScreen({
         >
           {vehicles.map((vehicle) => (
             <View key={vehicle.id} style={styles.vehicleCard}>
-              {/* Vehicle Header Row (Checkbox + Name + Dropdown Arrow) */}
+              {/* Vehicle Header Row (Name + Checkbox on right) */}
               <View style={styles.vehicleHeaderRow}>
                 <TouchableOpacity
                   style={styles.vehicleCheckTouch}
                   onPress={() => toggleVehicle(vehicle.id)}
                   activeOpacity={0.7}
                 >
+                  <Text style={styles.vehicleName}>{vehicle.name}</Text>
                   <View
                     style={[
                       styles.checkboxLarge,
@@ -346,17 +347,6 @@ export default function VehicleServicesPricingScreen({
                   >
                     {vehicle.enabled && <Text style={styles.checkmark}>✓</Text>}
                   </View>
-                  <Text style={styles.vehicleName}>{vehicle.name}</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.dropdownToggle}
-                  onPress={() => toggleVehicleExpand(vehicle.id)}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.chevron}>
-                    {vehicle.expanded ? '▲' : '▼'}
-                  </Text>
                 </TouchableOpacity>
               </View>
 
@@ -379,14 +369,15 @@ export default function VehicleServicesPricingScreen({
                     </View>
                   )}
 
-                  {/* LOCAL DROPDOWN */}
+                  {/* LOCAL GROUP */}
                   <View style={styles.groupBlock}>
                     <View style={styles.groupHeaderRow}>
                       <TouchableOpacity
-                        style={styles.checkRow}
+                        style={styles.groupCheckTouch}
                         onPress={() => toggleGroup(vehicle.id, 'local')}
                         activeOpacity={0.7}
                       >
+                        <Text style={styles.groupLabel}>Local</Text>
                         <View
                           style={[
                             styles.checkbox,
@@ -397,17 +388,6 @@ export default function VehicleServicesPricingScreen({
                             <Text style={styles.checkmark}>✓</Text>
                           )}
                         </View>
-                        <Text style={styles.groupLabel}>Local</Text>
-                      </TouchableOpacity>
-
-                      <TouchableOpacity
-                        style={styles.dropdownToggle}
-                        onPress={() => toggleGroupExpand(vehicle.id, 'local')}
-                        activeOpacity={0.7}
-                      >
-                        <Text style={styles.chevronSmall}>
-                          {vehicle.local.expanded ? '▲' : '▼'}
-                        </Text>
                       </TouchableOpacity>
                     </View>
 
@@ -438,14 +418,15 @@ export default function VehicleServicesPricingScreen({
                     )}
                   </View>
 
-                  {/* OUTSTATION DROPDOWN */}
+                  {/* OUTSTATION GROUP */}
                   <View style={styles.groupBlock}>
                     <View style={styles.groupHeaderRow}>
                       <TouchableOpacity
-                        style={styles.checkRow}
+                        style={styles.groupCheckTouch}
                         onPress={() => toggleGroup(vehicle.id, 'outStation')}
                         activeOpacity={0.7}
                       >
+                        <Text style={styles.groupLabel}>OutStation</Text>
                         <View
                           style={[
                             styles.checkbox,
@@ -456,17 +437,6 @@ export default function VehicleServicesPricingScreen({
                             <Text style={styles.checkmark}>✓</Text>
                           )}
                         </View>
-                        <Text style={styles.groupLabel}>OutStation</Text>
-                      </TouchableOpacity>
-
-                      <TouchableOpacity
-                        style={styles.dropdownToggle}
-                        onPress={() => toggleGroupExpand(vehicle.id, 'outStation')}
-                        activeOpacity={0.7}
-                      >
-                        <Text style={styles.chevronSmall}>
-                          {vehicle.outStation.expanded ? '▲' : '▼'}
-                        </Text>
                       </TouchableOpacity>
                     </View>
 
@@ -623,13 +593,13 @@ const styles = StyleSheet.create({
   vehicleCheckTouch: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     flex: 1,
   },
   vehicleName: {
     fontSize: 16,
     fontWeight: '700',
     color: '#000000',
-    marginLeft: 12,
   },
   vehicleBody: {
     paddingHorizontal: 14,
@@ -651,11 +621,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 6,
   },
+  groupCheckTouch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flex: 1,
+    paddingVertical: 4,
+  },
   groupLabel: {
     fontSize: 15,
     fontWeight: '600',
     color: '#000000',
-    marginLeft: 10,
   },
   groupBody: {
     marginLeft: 18,
